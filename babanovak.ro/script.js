@@ -62,9 +62,14 @@
   }
 
   /* Header scroll background enhancement */
+  let scrollTicking = false;
   const onScrollHeader = () => {
-    if (!header) return;
-    header.classList.toggle('is-scrolled', window.scrollY > 36);
+    if (!header || scrollTicking) return;
+    scrollTicking = true;
+    window.requestAnimationFrame(() => {
+      header.classList.toggle('is-scrolled', window.scrollY > 36);
+      scrollTicking = false;
+    });
   };
   window.addEventListener('scroll', onScrollHeader, { passive: true });
   onScrollHeader();
