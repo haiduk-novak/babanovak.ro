@@ -467,11 +467,13 @@ button {
   }
   .brand-logo {
     grid-column: 2;
+    width: 100%
     justify-self: center;
   }
   .brand-logo-img {
-    height: auto;
-    max-height: 84px;
+    height: 76px;
+    width: auto
+    max-height: 100%;
   }
   .mobile-toggle {
     display: inline-flex;
